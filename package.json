@@ -1,0 +1,1 @@
+{"name":"bread-and-iron","type":"module","private":true,"scripts":{"test":"node --test tests/*.test.js","build":"vite build","start":"node serve.js"},"dependencies":{"three":"0.187.0"},"devDependencies":{"vite":"^7.3.0"}}

@@ -1,0 +1,205 @@
+// Verified Danube Bend data from design/DANUBE_BEND_MAP.md.
+const data = {
+  "BOARD_WIDTH": 36,
+  "BOARD_HEIGHT": 22,
+  "provinces": [
+    {"id":"wFarm","name":"Győr","at":[-14.13,-6.92],"polygon":[[-17,-10],[-11.25,-10],[-10.68,-7.23],[-11.48,-5.67],[-9.32,-3.91],[-9.26,-2.81],[-12.42,-3.84],[-14.08,-3.1],[-17,-3.66]],"terrain":"farmland","owner":"west","regiments":2,"structures":[]},
+    {"id":"wCap","name":"Buda","at":[-11.58,0.43],"polygon":[[-17,-3.66],[-14.08,-3.1],[-12.42,-3.84],[-9.26,-2.81],[-9.96,3.26],[-13.46,4.38],[-17,3.56]],"terrain":"capital","owner":"west","regiments":3,"structures":[]},
+    {"id":"wNorth","name":"Komárom","at":[-9.03,-7.58],"polygon":[[-11.25,-10],[-6.44,-10],[-5.81,-8.41],[-4.72,-6.83],[-6.93,-6.14],[-9.32,-3.91],[-11.48,-5.67],[-10.68,-7.23]],"terrain":"fort","owner":"west","regiments":1,"structures":["fort"]},
+    {"id":"wHub","name":"Vác","at":[-6.65,1.29],"polygon":[[-9.26,-2.81],[-9.32,-3.91],[-6.37,-1.28],[-4.03,-1.65],[-3.79,0.76],[-3.28,2.4],[-2.13,3.47],[-8.03,5.05],[-9.96,3.26]],"terrain":"hub","owner":"west","regiments":5,"structures":[]},
+    {"id":"wWorks","name":"Csepel","at":[-5.08,7.18],"polygon":[[-8.03,5.05],[-2.13,3.47],[-2.85,5.06],[-2.41,7.21],[-1.85,8.91],[1.58,10],[-7.11,10],[-8.28,7.68]],"terrain":"works","owner":"west","regiments":4,"structures":[]},
+    {"id":"papa","name":"Pápa","at":[-12.45,7.06],"polygon":[[-17,3.56],[-13.46,4.38],[-9.96,3.26],[-8.03,5.05],[-8.28,7.68],[-7.11,10],[-17,10]],"terrain":"farmland","owner":"west","regiments":1,"structures":[]},
+    {"id":"visegrad","name":"Visegrád","at":[-5.27,-3.79],"polygon":[[-9.32,-3.91],[-6.93,-6.14],[-4.72,-6.83],[-2.39,-5.3],[-2.06,-4.32],[-3.47,-3.28],[-4.03,-1.65],[-6.37,-1.28]],"terrain":"fort","owner":null,"regiments":1,"structures":[]},
+    {"id":"island","name":"Iron Island","at":[0,0],"polygon":[[-0.45,-2.95],[1.95,-2.55],[2.4,-1],[2,1.4],[0.8,2.9],[-1.68,2.3],[-2.3,0.25],[-1.95,-2.45]],"terrain":"bridgehead","owner":null,"regiments":1,"structures":[]},
+    {"id":"port","name":"Free Port","at":[1.32,6.52],"polygon":[[0,4.05],[2.25,3.75],[3.45,4.6],[3.84,7.1],[3.05,8.97],[1.5,9.32],[-0.58,8.32],[-1.18,5.26]],"terrain":"port","owner":null,"regiments":1,"structures":[]},
+    {"id":"nagymaros","name":"Nagymaros","at":[5.96,-6.13],"polygon":[[3.72,-8.45],[7.8,-8.95],[8.38,-7.44],[8.92,-4.46],[5.62,-3.25],[3.22,-3.85],[2.78,-5.11]],"terrain":"farmland","owner":null,"regiments":1,"structures":[]},
+    {"id":"eNorth","name":"Bánya","at":[1.29,-7.62],"polygon":[[-4.56,-10],[4.5,-10],[3.72,-8.45],[2.78,-5.11],[-0.8,-5.64],[-3.57,-7.48],[-4.37,-8.82]],"terrain":"mine","owner":"east","regiments":2,"structures":[]},
+    {"id":"eHub","name":"Pest","at":[6.48,0.42],"polygon":[[3.22,-3.85],[5.62,-3.25],[8.92,-4.46],[9.23,-2.86],[10.01,3.65],[9.49,4.39],[4.07,3.26],[3.13,2.38],[4.23,-1.72]],"terrain":"hub","owner":"east","regiments":5,"structures":[]},
+    {"id":"eWorks","name":"Soroksár","at":[7.76,6.99],"polygon":[[4.07,3.26],[9.49,4.39],[10.33,8.15],[9.65,10],[4.11,10],[5.32,8.78],[5.76,6.76],[5.14,4.4]],"terrain":"works","owner":"east","regiments":4,"structures":[]},
+    {"id":"eFarm","name":"Gödöllő","at":[12.84,-6.68],"polygon":[[4.5,-10],[17,-10],[17,-2.89],[13.62,-3.76],[9.23,-2.86],[8.92,-4.46],[8.38,-7.44],[7.8,-8.95],[3.72,-8.45]],"terrain":"farmland","owner":"east","regiments":1,"structures":[]},
+    {"id":"eCap","name":"Szolnok","at":[11.58,0.23],"polygon":[[9.23,-2.86],[13.62,-3.76],[17,-2.89],[17,3.79],[14.82,4.26],[11.45,3.26],[10.01,3.65]],"terrain":"capital","owner":"east","regiments":3,"structures":[]},
+    {"id":"kecskemet","name":"Kecskemét","at":[13.59,6.82],"polygon":[[9.49,4.39],[10.01,3.65],[11.45,3.26],[14.82,4.26],[17,3.79],[17,10],[9.65,10],[10.33,8.15]],"terrain":"farmland","owner":"east","regiments":1,"structures":[]}
+  ],
+  "edges": [
+    {"from":"wCap","to":"wFarm","river":false,"railBuilt":true,"label":"Buda grain line"},
+    {"from":"wCap","to":"papa","river":false,"railBuilt":true,"label":"Bakony incline"},
+    {"from":"wFarm","to":"wNorth","river":false,"railBuilt":true,"label":"Komárom batteries"},
+    {"from":"wFarm","to":"wHub","river":false,"railBuilt":true,"label":"Vác orchard line"},
+    {"from":"wNorth","to":"visegrad","river":false,"railBuilt":true,"label":"Pilis road"},
+    {"from":"visegrad","to":"wHub","river":false,"railBuilt":true,"label":"Castle spur"},
+    {"from":"wHub","to":"wWorks","river":false,"railBuilt":true,"label":"Western belt"},
+    {"from":"papa","to":"wWorks","river":false,"railBuilt":true,"label":"Csepel foundry line"},
+    {"from":"papa","to":"wHub","river":false,"railBuilt":true,"label":"Pápa junction"},
+    {"from":"eCap","to":"eFarm","river":false,"railBuilt":true,"label":"Szolnok grain line"},
+    {"from":"eCap","to":"kecskemet","river":false,"railBuilt":true,"label":"Alföld mail"},
+    {"from":"eFarm","to":"eNorth","river":false,"railBuilt":true,"label":"Colliery incline"},
+    {"from":"eFarm","to":"eHub","river":false,"railBuilt":true,"label":"Pest orchard line"},
+    {"from":"eNorth","to":"nagymaros","river":false,"railBuilt":true,"label":"Börzsöny road"},
+    {"from":"nagymaros","to":"eHub","river":false,"railBuilt":true,"label":"Market spur"},
+    {"from":"eHub","to":"eWorks","river":false,"railBuilt":true,"label":"Eastern belt"},
+    {"from":"kecskemet","to":"eWorks","river":false,"railBuilt":true,"label":"Soroksár foundry line"},
+    {"from":"kecskemet","to":"eHub","river":false,"railBuilt":true,"label":"Kecskemét junction"},
+    {"from":"wNorth","to":"eNorth","river":true,"railBuilt":false,"frozenOpen":true,"label":"Northern Ford"},
+    {"from":"visegrad","to":"nagymaros","river":true,"railBuilt":true,"label":"Gorge Viaduct"},
+    {"from":"wHub","to":"island","river":true,"railBuilt":true,"label":"Iron Bridge West"},
+    {"from":"island","to":"eHub","river":true,"railBuilt":true,"label":"Iron Bridge East"},
+    {"from":"wWorks","to":"port","river":true,"railBuilt":true,"label":"Quay West"},
+    {"from":"port","to":"eWorks","river":true,"railBuilt":true,"label":"Quay East"}
+  ],
+  "configDefaults": {
+    "map": {"capitals":{"west":"wCap","east":"eCap"},"hubs":["wHub","eHub"],"portId":"port"},
+    "clock": {"maxTurns":10,"territoryWin":11,"capitalWinsImmediately":true,"prestigeBaseOffset":6},
+    "rails": {"maxReinforceMen":2},
+    "telegraph": {"mode":"lead_train"},
+    "economy": {
+      "starting": {
+        "west": {"grain":5,"steel":2,"shells":2,"morale":3,"score":0,"slots":2,"spur":false},
+        "east": {"grain":4,"steel":2,"shells":2,"morale":3,"score":0,"slots":2,"spur":false}
+      },
+      "nativeIncome": {
+        "wFarm": {"grain":2,"steel":0,"shells":0},
+        "wCap": {"grain":1,"steel":1,"shells":0},
+        "wNorth": {"grain":0,"steel":0,"shells":0},
+        "wHub": {"grain":0,"steel":0,"shells":0},
+        "wWorks": {"grain":0,"steel":0,"shells":1},
+        "papa": {"grain":0,"steel":0,"shells":0},
+        "visegrad": {"grain":0,"steel":0,"shells":0},
+        "island": {"grain":0,"steel":0,"shells":0},
+        "port": {"grain":0,"steel":0,"shells":0},
+        "nagymaros": {"grain":0,"steel":0,"shells":0},
+        "eNorth": {"grain":0,"steel":1,"shells":0},
+        "eHub": {"grain":0,"steel":0,"shells":0},
+        "eWorks": {"grain":0,"steel":0,"shells":1},
+        "eFarm": {"grain":1,"steel":0,"shells":0},
+        "eCap": {"grain":1,"steel":1,"shells":0},
+        "kecskemet": {"grain":0,"steel":0,"shells":0}
+      }
+    }
+  },
+  "CAPITAL_SIDINGS": {
+    "west": {"xMin":-16.84,"xMax":-13.55,"zMin":-1.65,"zMax":1.86},
+    "east": {"xMin":13.55,"xMax":16.84,"zMin":-1.65,"zMax":1.86}
+  },
+  "WATER": {
+    "outer": [
+      [-4.56,-10],
+      [-4.37,-8.82],
+      [-3.57,-7.48],
+      [-0.8,-5.64],
+      [2.78,-5.11],
+      [3.22,-3.85],
+      [4.23,-1.72],
+      [3.13,2.38],
+      [4.07,3.26],
+      [5.14,4.4],
+      [5.76,6.76],
+      [5.32,8.78],
+      [4.11,10],
+      [1.58,10],
+      [-1.85,8.91],
+      [-2.41,7.21],
+      [-2.85,5.06],
+      [-2.13,3.47],
+      [-3.28,2.4],
+      [-3.79,0.76],
+      [-4.03,-1.65],
+      [-3.47,-3.28],
+      [-2.06,-4.32],
+      [-2.39,-5.3],
+      [-4.72,-6.83],
+      [-5.81,-8.41],
+      [-6.44,-10]
+    ],
+    "holes": ["island","port"]
+  },
+  "RIVER_SPINE": [
+    [-5.5,-10,0.77],
+    [-5.14,-8.85,0.66],
+    [-4.71,-8,0.5],
+    [-4.2,-7.24,0.45],
+    [-3.03,-6.45,0.43],
+    [-1.52,-5.42,0.39],
+    [0,-4.78,0.48],
+    [1.55,-4.03,0.7],
+    [2.57,-2.87,0.54],
+    [3.21,-1.49,0.6],
+    [3.03,-0.1,0.61],
+    [2.57,1.55,0.47],
+    [1.74,2.81,0.31],
+    [0.64,3.37,0.27],
+    [-0.21,3.43,0.42],
+    [-1.11,3.8,0.51],
+    [-1.92,5.17,0.64],
+    [-1.82,6.69,0.58],
+    [-1.38,8.05,0.45],
+    [-1.06,8.54,0.38],
+    [-0.22,9,0.31],
+    [1.52,9.63,0.18],
+    [3,10,0.43]
+  ],
+  "RIVER_BRANCHES": [
+    {
+      "id": "pilisArm",
+      "points": [[0,-4.78,0.48],[-1.41,-4.06,0.6],[-2.56,-2.68,0.54],[-3.13,-1.11,0.71],[-3.12,0.36,0.66],[-2.55,1.98,0.53],[-1.72,3.08,0.41],[-0.21,3.43,0.42]]
+    },
+    {
+      "id": "soroksarArm",
+      "points": [[1.74,2.81,0.31],[2.52,3.09,0.44],[3.72,3.98,0.5],[4.55,5.14,0.55],[4.79,6.77,0.69],[4.42,8.26,0.66],[3.66,9.41,0.5],[3,10,0.54]]
+    }
+  ],
+  "FORD_REACH": {"from":"wNorth","to":"eNorth","points":[[-4.99,-8.41,0.48],[-4.71,-8,0.5],[-4.37,-7.48,0.46]],"depth":0.08},
+  "MAROS_PATH": [[-1.03,3.56],[-1.48,4.26],[-2.22,4.99],[-1.89,5.95]],
+  "RAIL_VIA": {
+    "wFarm>wHub": [[-12.38,-6.57],[-11.39,-4.59],[-9.89,-3.42],[-9.02,-3.17],[-8.47,-2.3],[-8.38,1.05]],
+    "eFarm>eNorth": [[11.14,-6.76],[10.85,-8.59],[9.06,-9.42],[5.3,-9.38],[3.45,-8.91],[3.01,-7.8]],
+    "eFarm>eHub": [[11.46,-6.24],[11.13,-4.75],[9.22,-3.73],[8.42,-3.28],[8.2,0.17]],
+    "kecskemet>eHub": [[11.95,6.51],[11.69,4.78],[9.69,4.01],[8.21,2.41],[7.92,0.83]],
+    "visegrad>nagymaros": [[-3.12,-3.97],[-1.37,-4.36],[1.4,-4.42],[3.57,-4.67],[4.36,-5.72],[4.69,-5.94]],
+    "wNorth>eNorth": [[-6.48,-7.85],[-4.71,-8],[-3.17,-7.99],[-0.49,-7.64]],
+    "wCap>wFarm": [[-9.89,0.34],[-9.57,-0.24],[-9.58,-2.34],[-10.32,-3.37],[-12.35,-4.67],[-12.68,-6.45]],
+    "wCap>papa": [[-13.02,0.74],[-13.11,2.54],[-13.48,4.04],[-14.09,5.1],[-14.13,6.9]],
+    "wNorth>visegrad": [[-7.51,-7.07],[-7.05,-6.31],[-7.06,-4.13],[-6.78,-3.77]],
+    "visegrad>wHub": [[-6.67,-3.38],[-6.68,-2.05],[-5.83,-1.21],[-5.12,-1.09],[-4.77,-0.61],[-4.77,1.05],[-5.21,1.14]],
+    "wHub>wWorks": [[-5.23,1.68],[-4.31,3.56],[-3.35,4.93],[-3.11,7.01]],
+    "papa>wHub": [[-10.71,6.75],[-10.16,4.66],[-8.67,3.49],[-8.01,1.78]],
+    "eCap>eFarm": [[9.86,0.12],[9.58,-0.34],[9.62,-2.43],[10.79,-3.26],[13.08,-4.12],[14.4,-4.65],[14.45,-6.43]],
+    "eCap>kecskemet": [[12.94,0.47],[13.08,2.38],[15.27,4.41],[15.31,6.49]],
+    "eNorth>nagymaros": [[2.92,-7.38],[3.84,-6.43],[4.4,-6.18]],
+    "nagymaros>eHub": [[7.47,-5.85],[7.55,-4.32],[6.31,-3.04],[4.75,-2.21],[4.69,0.22]],
+    "eHub>eWorks": [[5.08,0.86],[5.06,2.22],[6.07,4.41],[6.14,6.65]],
+    "wHub>island": [[-5.27,1.35],[-4.09,0.97],[-2.43,0.39]],
+    "wWorks>port": [[-3.03,7.31],[-1.72,6.93]]
+  },
+  "MOUNTAIN_RANGES": [
+    {"name":"Bakony Hills","radius":0.61,"height":0.72,"points":[[-16.1,7.29],[-15.68,5.99],[-15.02,5.2],[-14.7,4.13],[-14.32,3.46]]},
+    {"name":"Pilis","radius":0.39,"height":0.94,"points":[[-7.68,-1.86],[-7.81,-3.28],[-7.88,-4],[-7.75,-4.93]]},
+    {"name":"Börzsöny","radius":0.38,"height":1.08,"points":[[-3.37,-9.39],[-2.67,-8.89],[-1.99,-8.76],[-1.19,-8.75],[-0.72,-9.14]]},
+    {"name":"Mátra Coal Foothills","radius":0.55,"height":0.85,"points":[[9.26,-8.55],[9.92,-7.66],[10.08,-6.46],[9.8,-5.92],[9.32,-5.4]]},
+    {"name":"Great Alföld Plains","radius":0.48,"height":0.07,"points":[[16.04,4.42],[16.16,5.58],[16.15,7.51],[15.6,9.22],[14.81,9.45],[12.43,9.42],[11.79,9.27],[10.18,9.14]]}
+  ],
+  "WHEAT_TERRACES": [
+    {"at":[-15.81,-4.92],"angle":-0.48},
+    {"at":[-9.8,8.08],"angle":0.58},
+    {"at":[15.54,-6.92],"angle":-0.61},
+    {"at":[11.59,8.51],"angle":0.33}
+  ],
+  "PINE_CLUSTERS": [[-15.1,7.86],[-14.68,6.51],[-7.61,-1.9],[-1.59,-7.22],[4.32,-3.14],[10.16,-5.12]]
+}
+
+export const {
+  BOARD_WIDTH,
+  BOARD_HEIGHT,
+  provinces,
+  edges,
+  configDefaults,
+  CAPITAL_SIDINGS,
+  WATER,
+  RIVER_SPINE,
+  RIVER_BRANCHES,
+  FORD_REACH,
+  MAROS_PATH,
+  RAIL_VIA,
+  MOUNTAIN_RANGES,
+  WHEAT_TERRACES,
+  PINE_CLUSTERS
+} = data
